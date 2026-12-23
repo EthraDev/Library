@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 40"
+     fill="none">
+
+  <!-- Tige -->
+  <path
+    d="M5 10 Q35 33 90 18"
+    stroke="#B47F91"
+    stroke-width="1.1"
+    stroke-linecap="round"
+  />
+
+  <!-- Feuilles -->
+  <g fill="#D9A6B8"
+     fill-opacity="0.8"
+     stroke="#B47F91"
+     stroke-width="0.8"
+     stroke-linejoin="round">
+
+    <path d="M28 22 Q9 23 5 5 Q22 7 28 22Z"/>
+
+    <path d="M45 25 Q23 39 15 30 Q27 21 45 25Z"/>
+
+    <path d="M60 24 Q40 22 35 6 Q53 9 60 24Z"/>
+
+    <path d="M78 21 Q63 37 50 32 Q60 22 78 21Z"/>
+
+    <path d="M90 18 Q75 18 70 7 Q84 7 90 18Z"/>
+
+  </g>
+</svg>

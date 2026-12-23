@@ -1,0 +1,390 @@
+@import url("https://fonts.googleapis.com/css2?family=Imperial+Script&family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap");
+
+
+/* =========================================
+   CONFIGURATION GÉNÉRALE
+========================================= */
+
+.header {
+    --header-background: #f8ecf4;
+    --header-purple: #57365f;
+    --header-pink: #b47f91;
+    --header-gold: #c49a8d;
+
+    position: relative;
+    z-index: 100;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    background-color: var(--header-background);
+    border-bottom: 1px solid #d9b6c580;
+
+    color: var(--header-purple);
+}
+
+.header * {
+    box-sizing: border-box;
+}
+
+.header a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.header-container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1800px;
+    min-height: 85px;
+
+    padding: 10px 4%;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   IDENTITÉ RUNELIA
+========================================= */
+
+.header-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: fit-content;
+}
+
+.header-brand-name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.header-brand-name span {
+    font-family: "Imperial Script", cursive;
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 0.9;
+
+    color: var(--header-purple);
+}
+
+.header-brand-name img {
+    display: block;
+
+    width: 23px;
+    height: auto;
+
+    transform: translateY(-8px);
+
+    filter:
+        brightness(0)
+        saturate(100%)
+        invert(58%)
+        sepia(15%)
+        saturate(750%)
+        hue-rotate(293deg)
+        brightness(93%);
+}
+
+.header-tagline {
+    font-family: "DM Sans", sans-serif;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+
+    color: #98758d;
+
+    margin-top: 7px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.header-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(25px, 4vw, 65px);
+}
+
+.header-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 0;
+
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition: color 0.25s ease;
+}
+
+.header .header-link:hover {
+    color: var(--header-pink);
+}
+
+.header .header-link.is-active {
+    color: var(--header-purple);
+    font-weight: 700;
+}
+
+
+/* Étoile décorative sous les liens */
+
+.header-link-decoration {
+    position: absolute;
+
+    bottom: -3px;
+    left: 50%;
+
+    width: 48px;
+    height: 22px;
+
+    opacity: 0;
+    transform: translate(-50%, -5px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.header-link.is-active .header-link-decoration,
+.header-link:hover .header-link-decoration {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+
+/* =========================================
+   PARTIE DROITE
+========================================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 22px;
+}
+
+
+/* Recherche */
+
+.header-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.header .header-search:hover {
+    color: var(--header-pink);
+    transform: scale(1.1);
+}
+
+
+/* Séparateur vertical */
+
+.header-divider {
+    width: 1px;
+    height: 30px;
+
+    background-color: #d9b6c5;
+}
+
+
+/* Logo TB */
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo img {
+    display: block;
+
+    width: 80px;
+    height: 80px;
+
+    object-fit: contain;
+
+    transition: transform 0.25s ease;
+}
+
+.header-logo:hover img {
+    transform: scale(1.08);
+}
+
+
+/* =========================================
+   MENU MOBILE
+========================================= */
+
+.header-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+
+    background: transparent;
+    border: none;
+
+    font-size: 23px;
+    color: var(--header-purple);
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   ACCESSIBILITÉ
+========================================= */
+
+.header a:focus-visible,
+.header button:focus-visible {
+    outline: 2px solid var(--header-pink);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLETTE
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .header-container {
+        min-height: 75px;
+        padding: 10px 3%;
+    }
+
+    .header-brand-name span {
+        font-size: 44px;
+    }
+
+    .header-navigation {
+        gap: 25px;
+    }
+
+    .header-link {
+        font-size: 14px;
+    }
+
+    .header-actions {
+        gap: 15px;
+    }
+
+    .header-tagline {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .header-container {
+        grid-template-columns: 1fr auto;
+
+        min-height: 70px;
+        padding: 10px 5%;
+    }
+
+    .header-brand-name span {
+        font-size: 42px;
+    }
+
+    .header-brand-name img {
+        width: 19px;
+    }
+
+    .header-menu-toggle {
+        display: flex;
+    }
+
+    .header-divider,
+    .header-logo {
+        display: none;
+    }
+
+    .header-navigation {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        display: none;
+        flex-direction: column;
+
+        gap: 15px;
+        padding: 25px;
+
+        background-color: var(--header-background);
+        border-bottom: 1px solid #d9b6c5;
+
+        box-shadow: 0 10px 20px #57365f15;
+    }
+
+    .header-navigation.is-open {
+        display: flex;
+    }
+
+    .header-link {
+        font-size: 17px;
+        padding: 12px 0;
+    }
+
+    .header-link-decoration {
+        bottom: -5px;
+    }
+
+    .header-actions {
+        gap: 20px;
+    }
+}
+
+
+/* =========================================
+   RÉDUCTION DES ANIMATIONS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .header *,
+    .header *::before,
+    .header *::after {
+        transition: none;
+        animation: none;
+    }
+}

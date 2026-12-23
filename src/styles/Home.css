@@ -1,0 +1,926 @@
+/* ==================================================
+   VARIABLES ET CONFIGURATION GÉNÉRALE
+================================================== */
+
+.home {
+    --home-background: #f8ecf4;
+    --home-title: #352a38;
+    --home-purple: #765c82;
+    --home-accent: #714568;
+    --home-gold: #c49a8d;
+
+    --font-title: "Playfair Display", serif;
+    --font-text: "DM Sans", sans-serif;
+
+    width: 100%;
+    overflow: hidden;
+
+    background-color: var(--home-background);
+    color: var(--home-title);
+    font-family: var(--font-text);
+}
+
+.home * {
+    box-sizing: border-box;
+}
+
+.home h1,
+.home h2,
+.home h3 {
+    font-family: var(--font-title);
+    margin: 0;
+}
+
+.home-section {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 30px 3%;
+}
+
+
+/* ==================================================
+   TITRES DES SECTIONS
+================================================== */
+
+.home-section-heading {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.home-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.home-section-title h2 {
+    font-size: clamp(24px, 3.2vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--home-title);
+}
+
+.title-decoration {
+    display: block;
+
+    width: 65px;
+    height: auto;
+
+    flex-shrink: 0;
+}
+
+.decoration-reversed {
+    transform: scaleX(-1);
+}
+
+.home-section-subtitle {
+    font-family: var(--font-title);
+    font-size: clamp(12px, 1.2vw, 17px);
+    font-weight: 500;
+
+    margin: 10px 0 0;
+}
+
+
+/* ==================================================
+   HERO - PLEIN CIEL
+================================================== */
+
+.home-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 56vw;
+
+    min-height: 400px;
+    max-height: 850px;
+
+    background-image: url("/plein-ciel.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 40%;
+    margin-left: 6%;
+
+    text-align: center;
+    color: #58354f;
+}
+
+.hero-label {
+    font-family: var(--font-text);
+    font-size: clamp(10px, 1.1vw, 15px);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.hero-label span {
+    color: #e6b778;
+}
+
+.hero-content h1 {
+    font-size: clamp(40px, 7vw, 110px);
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.2;
+
+    margin: 10px 0;
+}
+
+.hero-decoration {
+    display: block;
+
+    width: 110px;
+    height: auto;
+
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-family: var(--font-text);
+    font-size: clamp(12px, 1.4vw, 20px);
+    line-height: 1.6;
+
+    margin: 0 0 25px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 12px 28px;
+    border-radius: 50px;
+
+    background-color: var(--home-accent);
+    color: #fff3f6;
+
+    font-size: clamp(12px, 1.2vw, 16px);
+    text-decoration: none;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hero-button span {
+    transition: transform 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #503461;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #50346130;
+}
+
+.hero-button:hover span {
+    transform: translateX(4px);
+}
+
+
+/* ==================================================
+   MES COUPS DE CŒUR
+================================================== */
+
+.home-favorites {
+    padding-top: 30px;
+    padding-bottom: 15px;
+}
+
+.home-favorites .title-decoration {
+    width: clamp(40px, 8vw, 110px);
+}
+
+.favorites-carousel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.favorite-card {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: minmax(0, 55%) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+
+    min-height: 280px;
+    padding: 20px;
+
+    border: 1px solid #e8d7df;
+    border-radius: 25px;
+
+    background-image:
+        url("/moutains.svg"),
+        linear-gradient(
+            135deg,
+            #fbf1ef 0%,
+            #f5e5ee 100%
+        );
+
+    background-position:
+        bottom center,
+        center;
+
+    background-repeat: no-repeat;
+
+    background-size:
+        100% 75%,
+        cover;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.favorite-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #57365f12;
+}
+
+
+/* Couverture du livre */
+
+.favorite-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 1 / 1.15;
+
+    background-color: #d7d7d7;
+    border-radius: 25px;
+
+    overflow: hidden;
+}
+
+.favorite-cover img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* Informations du livre */
+
+.favorite-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+}
+
+.favorite-genre {
+    font-family: var(--font-title);
+    font-size: clamp(11px, 1vw, 14px);
+    font-weight: 600;
+
+    color: var(--home-title);
+}
+
+.favorite-content h3 {
+    font-size: clamp(17px, 2vw, 28px);
+    font-weight: 700;
+    line-height: 1.2;
+
+    margin: 5px 0 10px;
+}
+
+.favorite-content p {
+    font-size: clamp(11px, 1.1vw, 15px);
+    line-height: 1.5;
+
+    margin: 0 0 12px;
+}
+
+
+/* Note du livre */
+
+.favorite-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 4px 8px;
+
+    background-color: #fff8f6;
+    border-radius: 30px;
+}
+
+.rating-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    background-color: #91b6d2;
+    border-radius: 50%;
+
+    color: white;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.rating-stars {
+    position: relative;
+
+    display: inline-block;
+
+    font-size: 13px;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+.rating-empty {
+    color: #e2d9d5;
+}
+
+.rating-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    color: #e5bf76;
+
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+
+/* Flèche du carrousel */
+
+.favorites-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+
+    border: none;
+    background: transparent;
+
+    color: var(--home-title);
+    font-size: 35px;
+    font-weight: 300;
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
+}
+
+.favorites-next:hover {
+    transform: translateX(5px);
+}
+
+
+/* ==================================================
+   BEST SELLERS ACTUELS
+================================================== */
+
+.home-bestsellers {
+    padding-top: 15px;
+    padding-bottom: 20px;
+}
+
+.bestsellers-intro {
+    text-align: center;
+
+    font-family: var(--font-title);
+    font-size: clamp(20px, 2.3vw, 30px);
+    font-weight: 600;
+
+    color: var(--home-purple);
+
+    margin: 0 0 25px;
+}
+
+.home-bestsellers .title-decoration {
+    width: clamp(30px, 4vw, 60px);
+}
+
+.bestsellers-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.bestseller-card {
+    min-width: 0;
+}
+
+.bestseller-cover {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+
+    background-color: #d7d7d7;
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.bestseller-cover img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.bestseller-card:hover .bestseller-cover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #57365f20;
+}
+
+
+/* ==================================================
+   EXPLOREZ DE NOUVEAUX UNIVERS
+================================================== */
+
+.home-genres {
+    padding-top: 15px;
+    padding-bottom: 45px;
+}
+
+.home-genres .home-section-title {
+    gap: 8px;
+}
+
+.home-genres .title-decoration {
+    width: clamp(25px, 4vw, 55px);
+}
+
+.genres-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1.32fr 1fr;
+    grid-template-rows: repeat(2, clamp(100px, 13vw, 190px));
+
+    grid-template-areas:
+        "fantasy all science"
+        "romance all thriller";
+
+    gap: 12px;
+}
+
+
+/* Carte générique */
+
+.genre-card {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: flex-end;
+
+    min-width: 0;
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background-color: #d7d7d7;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: #fff3f6;
+    text-decoration: none;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Dégradé pour améliorer la lisibilité du titre */
+
+.genre-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(30, 18, 40, 0.8) 0%,
+        rgba(30, 18, 40, 0.25) 40%,
+        transparent 100%
+    );
+
+    z-index: -1;
+
+    transition: opacity 0.3s ease;
+}
+
+.genre-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: var(--font-title);
+    font-size: clamp(16px, 2vw, 26px);
+    font-weight: 600;
+
+    color: #fff3f6;
+}
+
+.genre-card h3 span {
+    font-size: 18px;
+    font-weight: 400;
+
+    transition: transform 0.3s ease;
+}
+
+.genre-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #57365f25;
+}
+
+.genre-card:hover::before {
+    opacity: 0.7;
+}
+
+.genre-card:hover h3 span {
+    transform: translateX(5px);
+}
+
+
+/* Positionnement dans la grille */
+
+.genre-card.fantasy {
+    grid-area: fantasy;
+}
+
+.genre-card.romance {
+    grid-area: romance;
+}
+
+.genre-card.all-genres {
+    grid-area: all;
+}
+
+.genre-card.science-fiction {
+    grid-area: science;
+}
+
+.genre-card.thriller {
+    grid-area: thriller;
+}
+
+
+/* ==================================================
+   ACCESSIBILITÉ
+================================================== */
+
+.home a:focus-visible,
+.home button:focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 4px;
+}
+
+
+/* ==================================================
+   RESPONSIVE - TABLETTE
+================================================== */
+
+@media (max-width: 1024px) {
+
+    .home-hero {
+        min-height: 350px;
+    }
+
+    .home-section {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .favorites-grid {
+        gap: 15px;
+    }
+
+    .favorite-card {
+        grid-template-columns: minmax(0, 48%) minmax(0, 1fr);
+        gap: 15px;
+
+        min-height: 220px;
+        padding: 15px;
+    }
+
+    .favorite-cover {
+        border-radius: 20px;
+    }
+
+    .bestsellers-grid {
+        gap: 15px;
+    }
+
+    .bestseller-cover {
+        border-radius: 20px;
+    }
+
+    .genre-card {
+        padding: 15px;
+    }
+}
+
+
+/* ==================================================
+   RESPONSIVE - MOBILE
+================================================== */
+
+@media (max-width: 768px) {
+
+    .home-section {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .home-section-heading {
+        margin-bottom: 20px;
+    }
+
+    .home-section-title {
+        gap: 10px;
+    }
+
+    .home-section-title h2 {
+        font-size: clamp(21px, 4vw, 30px);
+    }
+
+    .home-section-title .title-decoration {
+        width: 35px;
+    }
+
+    /* Hero */
+
+    .home-hero {
+        height: 65vw;
+        min-height: 300px;
+
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 45%;
+        margin-left: 3%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(30px, 7vw, 45px);
+    }
+
+    .hero-decoration {
+        width: 65px;
+        margin-bottom: 10px;
+    }
+
+    .hero-content p {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .hero-button {
+        font-size: 11px;
+        padding: 10px 15px;
+        gap: 5px;
+    }
+
+    /* Coups de cœur */
+
+    .favorites-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .favorites-grid .favorite-card:nth-child(2) {
+        display: none;
+    }
+
+    .favorites-carousel {
+        gap: 10px;
+    }
+
+    .favorite-card {
+        min-height: 200px;
+    }
+
+    .favorite-content h3 {
+        font-size: 20px;
+    }
+
+    .favorite-content p {
+        font-size: 12px;
+    }
+
+    .favorites-next {
+        font-size: 28px;
+    }
+
+    /* Best sellers */
+
+    .bestsellers-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 30%;
+
+        overflow-x: auto;
+
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        padding: 8px 0 15px;
+    }
+
+    .bestsellers-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .bestseller-card {
+        scroll-snap-align: start;
+    }
+
+    /* Genres */
+
+    .genres-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 130px 230px 130px;
+
+        grid-template-areas:
+            "fantasy romance"
+            "all all"
+            "science thriller";
+
+        gap: 10px;
+    }
+
+    .genre-card {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .genre-card h3 {
+        font-size: 17px;
+    }
+}
+
+
+/* ==================================================
+   RESPONSIVE - PETITS ÉCRANS
+================================================== */
+
+@media (max-width: 480px) {
+
+    .home-section-title {
+        gap: 5px;
+    }
+
+    .home-section-title h2 {
+        font-size: 21px;
+    }
+
+    .home-section-title .title-decoration {
+        width: 25px;
+    }
+
+    .home-section-subtitle {
+        font-size: 11px;
+    }
+
+    /* Hero */
+
+    .home-hero {
+        min-height: 280px;
+    }
+
+    .hero-content {
+        width: 47%;
+        margin-left: 2%;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-label {
+        font-size: 10px;
+    }
+
+    .hero-content p {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .hero-button {
+        padding: 8px 12px;
+        font-size: 10px;
+    }
+
+    /* Coups de cœur */
+
+    .favorite-card {
+        gap: 12px;
+        padding: 12px;
+
+        min-height: 180px;
+        border-radius: 20px;
+    }
+
+    .favorite-cover {
+        border-radius: 15px;
+    }
+
+    .favorite-content h3 {
+        font-size: 17px;
+    }
+
+    .favorite-content p {
+        font-size: 11px;
+    }
+
+    .rating-stars {
+        font-size: 11px;
+    }
+
+    /* Best sellers */
+
+    .bestsellers-grid {
+        grid-auto-columns: 42%;
+    }
+
+    .bestseller-cover {
+        border-radius: 18px;
+    }
+
+    /* Genres */
+
+    .genres-grid {
+        grid-template-rows: 110px 200px 110px;
+    }
+
+    .genre-card {
+        padding: 10px;
+    }
+
+    .genre-card h3 {
+        font-size: 15px;
+        gap: 5px;
+    }
+
+    .genre-card h3 span {
+        font-size: 14px;
+    }
+}
+
+
+/* ==================================================
+   RÉDUCTION DES ANIMATIONS
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home *,
+    .home *::before,
+    .home *::after {
+        transition: none;
+        animation: none;
+    }
+}

@@ -1,0 +1,38 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="80"
+    height="60"
+    viewBox="0 0 80 60"
+    fill="#C49A8D"
+>
+    <!-- Étoile principale -->
+    <path
+        d="M40 8
+           Q41 28 54 30
+           Q41 32 40 52
+           Q39 32 26 30
+           Q39 28 40 8Z"
+    />
+
+    <!-- Étoile secondaire -->
+    <path
+        d="M16 20
+           Q17 29 24 30
+           Q17 31 16 40
+           Q15 31 8 30
+           Q15 29 16 20Z"
+    />
+
+    <!-- Petite étoile -->
+    <path
+        d="M63 16
+           Q64 22 69 23
+           Q64 24 63 30
+           Q62 24 57 23
+           Q62 22 63 16Z"
+    />
+
+    <!-- Petites particules -->
+    <circle cx="27" cy="12" r="1.5"/>
+    <circle cx="56" cy="44" r="1.5"/>
+</svg>
