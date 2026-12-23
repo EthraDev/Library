@@ -2,39 +2,49 @@ import { useEffect, useState } from "react";
 import "../styles/Home.css";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import { getBestSellers } from "../services/appleBooks";
-import type { AppleBook } from "../types/AppleBook";
+import { getBestSellers, searchAppleBooks } from "../services/appleBooks";
+import type { AppleBook, AppleBookFavorite } from "../types/AppleBook";
 
-const favorites = [
+const favoriteFallbacks: AppleBookFavorite[] = [
   {
-    id: 1,
+    id: "les-furtifs",
     title: "Les Furtifs",
     author: "Alain Damasio",
     genre: "Science-fiction · Dystopie",
+    cover:
+      "https://is1-ssl.mzstatic.com/image/thumb/Publication113/v4/d9/a2/14/d9a214e1-1542-f6c0-ef7a-5794102747a6/9782370490735.jpg/600x900bb.jpg",
     description:
       "Un univers singulier qui questionne notre rapport à la liberté.",
-    image: "",
     rating: 4.5,
   },
   {
-    id: 2,
-    author: "Runelia",
-    title: "La Dynastie des marchands d'émotions",
+    id: "la-dynastie-des-emotions",
+    title: "La Dynastie des Émotions",
+    author: "Bastien Dallenne",
     genre: "Fantastique · Émotions",
+    cover: "https://covers.openlibrary.org/b/id/15153737-L.jpg",
     description:
       "Un roman fascinant où les émotions deviennent une véritable monnaie.",
-    image: "",
     rating: 5,
   },
   {
-    id: 3,
+    id: "plein-ciel",
     title: "Plein Ciel",
-    author: "Runelia",
+    author: "Siècle Vaëlban",
     genre: "Dystopie · Fantasy",
+    cover:
+      "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/b8/26/6f/b8266f2f-05d9-9327-629e-9c20bfe788ee/9782362316159-001-x.jpeg/600x900bb.jpg",
     description:
       "Un roman dystopique et poétique sur la liberté, la mémoire et le pouvoir des émotions.",
-    image: "",
     rating: 5,
+  },
+  {
+    id: "nous-deviendrons-louragan",
+    title: "Nous deviendrons l'ouragan",
+    author: "Margot Dessenne",
+    genre: "Science-fiction",
+    cover:
+      "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/b5/de/8d/b5de8d64-a9d7-fd0c-07eb-3eaff5e83491/dj.ksbcyhlq.jpeg/600x900bb.jpg",
   },
 ];
 
@@ -73,7 +83,7 @@ const genres = [
 
 interface SectionTitleProps {
   title: string;
-  decoration: string;
+  decoration?: string;
   subtitle?: string;
 }
 
@@ -86,19 +96,23 @@ function SectionTitle({
     <div className="home-section-heading">
 
       <div className="home-section-title">
-        <img
-          src={decoration}
-          className="title-decoration"
-          alt=""
-        />
+        {decoration && (
+          <img
+            src={decoration}
+            className="title-decoration"
+            alt=""
+          />
+        )}
 
         <h2>{title}</h2>
 
-        <img
-          src={decoration}
-          className="title-decoration decoration-reversed"
-          alt=""
-        />
+        {decoration && (
+          <img
+            src={decoration}
+            className="title-decoration decoration-reversed"
+            alt=""
+          />
+        )}
       </div>
 
       {subtitle && (
@@ -111,11 +125,89 @@ function SectionTitle({
   );
 }
 
+function normalizeBookTitle(title: string): string {
+  return title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function getPlainDescription(description?: string): string {
+  if (!description) return "Description indisponible.";
+
+  return new DOMParser()
+    .parseFromString(description, "text/html")
+    .body.textContent?.replace(/\s+/g, " ")
+    .trim() || "Description indisponible.";
+}
+
 export default function Home() {
   const [favoriteIndex, setFavoriteIndex] = useState(0);
+  const [favorites, setFavorites] = useState<AppleBookFavorite[]>([]);
+  const [favoritesLoading, setFavoritesLoading] = useState(true);
+  const [favoritesApiError, setFavoritesApiError] = useState(false);
   const [bestSellers, setBestSellers] = useState<AppleBook[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    Promise.allSettled(
+      favoriteFallbacks.map((book) =>
+        searchAppleBooks(`${book.title} ${book.author}`),
+      ),
+    )
+      .then((results) => {
+        if (cancelled) return;
+
+        const books = results.map((result, index) => {
+          if (result.status !== "fulfilled") return favoriteFallbacks[index];
+
+          const fallback = favoriteFallbacks[index];
+          const expectedTitle = normalizeBookTitle(fallback.title);
+          const expectedAuthor = normalizeBookTitle(
+            fallback.author,
+          );
+          const matchesExpectedAuthor = (book: AppleBookFavorite) =>
+            normalizeBookTitle(book.author).includes(expectedAuthor);
+          const matchingBook = result.value.find(
+            (book) => normalizeBookTitle(book.title) === expectedTitle &&
+              matchesExpectedAuthor(book),
+          ) ?? result.value.find(
+            (book) => normalizeBookTitle(book.title).startsWith(`${expectedTitle} `) &&
+              matchesExpectedAuthor(book),
+          );
+
+          return matchingBook
+            ? {
+                ...fallback,
+                ...matchingBook,
+                title: fallback.title,
+                author: fallback.author,
+                cover: matchingBook.cover ?? fallback.cover,
+                genre: matchingBook.genre ?? fallback.genre,
+                description: matchingBook.description ?? fallback.description,
+                rating: matchingBook.rating ?? fallback.rating,
+              }
+            : fallback;
+        });
+
+        setFavorites(books);
+        setFavoritesApiError(
+          results.some((result) => result.status === "rejected"),
+        );
+      })
+      .finally(() => {
+        if (!cancelled) setFavoritesLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -137,11 +229,13 @@ export default function Home() {
   }, []);
 
   const visibleFavorites = [
-    favorites[favoriteIndex],
+    favorites[favoriteIndex % favorites.length],
     favorites[(favoriteIndex + 1) % favorites.length],
-  ];
+  ].filter((book): book is AppleBookFavorite => book !== undefined);
 
   const nextFavorite = () => {
+    if (favorites.length === 0) return;
+
     setFavoriteIndex(
       (previous) => (previous + 1) % favorites.length
     );
@@ -198,9 +292,21 @@ export default function Home() {
           subtitle="Ces histoires qui restent, même après la dernière page."
         />
 
-        <div className="favorites-carousel">
+        {favoritesLoading && (
+          <p className="bestsellers-message">
+            Chargement des coups de cœur...
+          </p>
+        )}
 
-          <div className="favorites-grid">
+        {favoritesApiError && (
+          <p className="bestsellers-message" role="status">
+            Les données Apple Books sont indisponibles pour certains titres ;
+            les informations enregistrées sont affichées.
+          </p>
+        )}
+
+        <div className="favorites-carousel">
+          <div className="favorites-grid" key={favoriteIndex}>
 
             {visibleFavorites.map((book) => (
               <article
@@ -209,9 +315,9 @@ export default function Home() {
               >
 
                 <div className="favorite-cover">
-                  {book.image && (
+                  {book.cover && (
                     <img
-                      src={book.image}
+                      src={book.cover}
                       alt={book.title}
                       loading="lazy"
                     />
@@ -221,7 +327,7 @@ export default function Home() {
                 <div className="favorite-content">
 
                   <span className="favorite-genre">
-                    {book.genre}
+                    {book.genre ?? "Genre indisponible"}
                   </span>
 
                   <h3>{book.title}</h3>
@@ -230,32 +336,34 @@ export default function Home() {
                     {book.author}
                   </span>
 
-                  <p>{book.description}</p>
+                  <p>{getPlainDescription(book.description)}</p>
 
-                  <div
-                    className="favorite-rating"
-                    aria-label={`${book.rating} sur 5`}
-                  >
-                    <span className="rating-value">
-                      {book.rating}
-                    </span>
-
-                    <div className="rating-stars">
-                      <span className="rating-empty">
-                        ★★★★★
+                  {book.rating !== undefined && (
+                    <div
+                      className="favorite-rating"
+                      aria-label={`${book.rating.toFixed(1)} sur 5`}
+                    >
+                      <span className="rating-value">
+                        {book.rating.toFixed(1)}
                       </span>
 
-                      <span
-                        className="rating-filled"
-                        style={{
-                          width: `${book.rating / 5 * 100}%`,
-                        }}
-                      >
-                        ★★★★★
-                      </span>
+                      <div className="rating-stars">
+                        <span className="rating-empty">
+                          ★★★★★
+                        </span>
+
+                        <span
+                          className="rating-filled"
+                          style={{
+                            width: `${book.rating / 5 * 100}%`,
+                          }}
+                        >
+                          ★★★★★
+                        </span>
+                      </div>
+
                     </div>
-
-                  </div>
+                  )}
 
                 </div>
 
@@ -264,13 +372,15 @@ export default function Home() {
 
           </div>
 
-          <button
-            className="favorites-next"
-            onClick={nextFavorite}
-            aria-label="Coups de cœur suivants"
-          >
-            →
-          </button>
+          {favorites.length > 1 && (
+            <button
+              className="favorites-next"
+              onClick={nextFavorite}
+              aria-label="Coups de cœur suivants"
+            >
+              →
+            </button>
+          )}
 
         </div>
 
@@ -278,44 +388,67 @@ export default function Home() {
 
       {/* ==================== BEST SELLERS ==================== */}
 
-      <section className="home-bestsellers home-section">
+      <section className="bestsellers-section">
 
-        <p className="bestsellers-intro">
-          Vos futures lectures...
-        </p>
+    <SectionTitle title="Best-sellers actuels" />
 
-        <SectionTitle
-          title="BEST SELLER ACTUELS"
-          decoration="/title-star.svg"
-        />
+      {loading && (
+          <p className="bestsellers-message">
+              Chargement des livres...
+          </p>
+      )}
 
-        {loading && <p>Chargement des livres...</p>}
+      {error && (
+          <p className="bestsellers-message">
+              Le classement est indisponible.
+          </p>
+      )}
 
-        {error && <p>Le classement est indisponible.</p>}
+      <div className="bestsellers-grid">
 
-        <div className="bestsellers-grid">
           {bestSellers.map((book) => (
-            <a
-              key={book.id}
-              href={book.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bestseller-card"
-            >
-              <div className="bestseller-cover">
-                <img
-                  src={book.cover}
-                  alt={`Couverture de ${book.title}`}
-                  loading="lazy"
-                />
-              </div>
-              <h3>{book.title}</h3>
-              <p>{book.author}</p>
-            </a>
-          ))}
-        </div>
+              <a
+                  key={book.id}
+                  href={book.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bestseller-card"
+              >
+                  <div className="bestseller-book-wrapper">
 
-      </section>
+                      <div className="bestseller-book">
+                          <img
+                              src={book.cover}
+                              alt={book.title}
+                              loading="lazy"
+                              onError={(event) => {
+                                  const image = event.currentTarget;
+
+                                  if (!image.dataset.fallback) {
+                                      image.dataset.fallback = "true";
+                                      image.src = book.originalCover;
+                                  }
+                              }}
+                          />
+                      </div>
+
+                  </div>
+
+                  <div className="bestseller-info">
+                      <h3>{book.title}</h3>
+                      <p>{book.author}</p>
+                  </div>
+
+              </a>
+          ))}
+
+      </div>
+
+    <p className="bestsellers-source">
+        Source : Apple Books France
+    </p>
+
+</section>
 
       {/* ==================== GENRES ==================== */}
 
