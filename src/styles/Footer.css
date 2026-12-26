@@ -11,6 +11,8 @@
 
     position: relative;
     width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
 
     background: linear-gradient(
         110deg,
@@ -32,6 +34,15 @@
     box-sizing: border-box;
 }
 
+.footer-brand,
+.footer-navigation,
+.footer-logo,
+.footer-socials,
+.footer-artwork {
+    min-width: 0;
+    max-width: 100%;
+}
+
 
 /* =========================================
    STRUCTURE PRINCIPALE
@@ -41,11 +52,11 @@
     display: grid;
 
     grid-template-columns:
-        1.3fr
-        0.8fr
-        0.6fr
-        1fr
-        1.4fr;
+        minmax(0, 1.3fr)
+        minmax(0, 0.8fr)
+        minmax(70px, 0.6fr)
+        minmax(0, 1fr)
+        minmax(0, 1.4fr);
 
     align-items: center;
     gap: clamp(20px, 3vw, 50px);
@@ -289,11 +300,18 @@
 
 @media (max-width: 1100px) {
 
+    .footer {
+        padding-inline: 4%;
+    }
+
     .footer-content {
         grid-template-columns:
-            1.2fr 0.8fr 0.6fr 1fr;
+            minmax(0, 1.2fr)
+            minmax(0, 0.8fr)
+            minmax(70px, 0.6fr)
+            minmax(0, 1fr);
 
-        gap: 25px;
+        gap: clamp(15px, 2.5vw, 25px);
         padding: 30px 0;
     }
 
@@ -302,7 +320,46 @@
     }
 
     .footer .footer-name h2 {
-        font-size: 60px;
+        font-size: clamp(48px, 7vw, 60px);
+    }
+
+    .footer-social-icons {
+        gap: 12px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE PETITE TABLETTE
+========================================= */
+
+@media (max-width: 900px) and (min-width: 651px) {
+
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+        padding: 35px 0;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-navigation {
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-logo {
+        display: none;
+    }
+
+    .footer-socials {
+        align-items: center;
+    }
+
+    .footer-bottom {
+        text-align: center;
     }
 }
 
@@ -313,9 +370,13 @@
 
 @media (max-width: 650px) {
 
+    .footer {
+        padding-inline: 4%;
+    }
+
     .footer-content {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 12px;
 
         padding: 30px 0;
     }
@@ -326,6 +387,7 @@
 
     .footer-navigation {
         align-items: center;
+        text-align: center;
     }
 
     .footer-logo {
@@ -341,11 +403,18 @@
     }
 
     .footer-bottom {
+        box-sizing: border-box;
         flex-direction: column;
         gap: 5px;
 
+        max-width: 100%;
         text-align: center;
         font-size: 11px;
+    }
+
+    .footer-bottom p {
+        max-width: 100%;
+        overflow-wrap: anywhere;
     }
 
     .footer-separator {

@@ -7,8 +7,7 @@ import "../styles/Header.css";
 const navigation = [
     { label: "Accueil", path: "/" },
     { label: "Découvrir", path: "/discover" },
-    { label: "Blog", path: "/blog" },
-    { label: "À propos", path: "/about" },
+    { label: "À propos", path: "https://runelia-tb.fr/?view=blog#blog-page" },
 ];
 
 export default function Header() {
@@ -44,27 +43,44 @@ export default function Header() {
                         menuOpen ? "is-open" : ""
                     }`}
                 >
-                    {navigation.map((item) => (
-                        <NavLink
-                            key={item.path}
-                            to={item.path}
-                            end={item.path === "/"}
-                            className={({ isActive }) =>
-                                `header-link ${
-                                    isActive ? "is-active" : ""
-                                }`
-                            }
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            {item.label}
+                    {navigation.map((item) => {
+                        const external = item.path.startsWith("http");
 
-                            <img
-                                src="/title-star.svg"
-                                className="header-link-decoration"
-                                alt=""
-                            />
-                        </NavLink>
-                    ))}
+                        return external ? (
+                            <a
+                                key={item.path}
+                                href={item.path}
+                                className="header-link"
+                                onClick={() => setMenuOpen(false)}
+                            >
+                                {item.label}
+                                <img
+                                    src="/title-star.svg"
+                                    className="header-link-decoration"
+                                    alt=""
+                                />
+                            </a>
+                        ) : (
+                            <NavLink
+                                key={item.path}
+                                to={item.path}
+                                end={item.path === "/"}
+                                className={({ isActive }) =>
+                                    `header-link ${
+                                        isActive ? "is-active" : ""
+                                    }`
+                                }
+                                onClick={() => setMenuOpen(false)}
+                            >
+                                {item.label}
+                                <img
+                                    src="/title-star.svg"
+                                    className="header-link-decoration"
+                                    alt=""
+                                />
+                            </NavLink>
+                        );
+                    })}
                 </nav>
 
                 {/* Recherche et logo */}
@@ -82,14 +98,14 @@ export default function Header() {
 
                     <span className="header-divider" />
 
-                    <NavLink
-                        to="/about"
+                    <a
+                        href="https://runelia-tb.fr/?view=blog#blog-page"
                         className="header-logo"
                         aria-label="À propos"
                         onClick={() => setMenuOpen(false)}
                     >
                         <img src="/logo.png" alt="TB" />
-                    </NavLink>
+                    </a>
 
                     {/* Menu mobile */}
 

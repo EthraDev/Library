@@ -1,0 +1,23 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 220 32"
+     width="220"
+     height="32">
+
+    <!-- Étoile -->
+    <path d="M22 9
+             Q23 14 29 16
+             Q23 18 22 23
+             Q21 18 15 16
+             Q21 14 22 9Z"
+          fill="#c49a8d"/>
+
+    <!-- Barre horizontale -->
+    <line x1="36"
+          y1="16"
+          x2="192"
+          y2="16"
+          stroke="#c49a8d"
+          stroke-width="1.5"/>
+
+</svg>

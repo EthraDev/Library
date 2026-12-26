@@ -1,0 +1,29 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 222 40"
+     width="222"
+     height="40">
+
+    <!-- Étoile gauche -->
+    <path d="M26 13
+             Q28 19 34 21
+             Q28 23 26 29
+             Q24 23 18 21
+             Q24 19 26 13Z"
+          fill="#b48b9b"/>
+
+    <!-- Barre horizontale -->
+    <line x1="41" y1="22"
+          x2="185" y2="22"
+          stroke="#b48b9b"
+          stroke-width="1.5"/>
+
+    <!-- Étoile droite -->
+    <path d="M200 13
+             Q202 19 208 21
+             Q202 23 200 29
+             Q198 23 192 21
+             Q198 19 200 13Z"
+          fill="#b48b9b"/>
+
+</svg>

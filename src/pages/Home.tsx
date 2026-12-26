@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import "../styles/Home.css";
+import "../styles/HomeLoading.css";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import { getBestSellers, searchAppleBooks } from "../services/appleBooks";
 import type { AppleBook, AppleBookFavorite } from "../types/AppleBook";
+import { Link } from "react-router-dom";
 
 const favoriteFallbacks: AppleBookFavorite[] = [
   {
@@ -143,6 +145,82 @@ function getPlainDescription(description?: string): string {
     .trim() || "Description indisponible.";
 }
 
+// Une URL interne stable, même si Google Books ne possède pas ce livre.
+// Les informations essentielles restent dans l'URL pour les rechargements
+// et les liens ouverts dans un nouvel onglet. Le résumé reste dans l'état.
+type SourceBook = {
+  id: string | number;
+  title: string;
+  author: string;
+  cover?: string;
+  originalCover?: string;
+  genre?: string;
+  genres?: string[];
+  description?: string;
+  isbn?: string;
+};
+
+function bookRoute(book: SourceBook) {
+  const params = new URLSearchParams({
+    title: book.title,
+    author: book.author,
+  });
+  const cover = book.cover || book.originalCover;
+  const genre = book.genre || book.genres?.join(" · ");
+  if (cover) params.set("cover", cover);
+  if (genre) params.set("genre", genre);
+  if (book.isbn) params.set("isbn", book.isbn);
+
+  return {
+    to: `/book/source-${encodeURIComponent(String(book.id))}?${params.toString()}`,
+    state: { sourceBook: { ...book, id: String(book.id), cover, genre } },
+  };
+}
+
+function SkeletonLines({ count = 1 }: { count?: number }) {
+  return (
+    <span className="home-skeleton-lines" aria-hidden="true">
+      {Array.from({ length: count }, (_, index) => (
+        <span key={index} className="home-skeleton-line" />
+      ))}
+    </span>
+  );
+}
+
+function FavoriteSkeleton() {
+  return (
+    <article className="favorite-card home-skeleton-card" aria-hidden="true">
+      <div className="favorite-cover home-skeleton-surface" />
+      <div className="favorite-content">
+        <span className="favorite-genre"><SkeletonLines /></span>
+        <h3><SkeletonLines count={2} /></h3>
+        <span className="favorite-genre"><SkeletonLines /></span>
+        <p><SkeletonLines count={4} /></p>
+        <div className="favorite-rating-slot">
+          <span className="home-skeleton-rating home-skeleton-surface" />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function BestsellerSkeleton({ inactive = false }: { inactive?: boolean }) {
+  return (
+    <article
+      className={`bestseller-card home-skeleton-card${inactive ? " home-skeleton-inactive" : ""}`}
+      aria-hidden="true"
+    >
+      <div className="bestseller-book-wrapper">
+        <div className="bestseller-book home-skeleton-surface" />
+      </div>
+      <div className="bestseller-info">
+        <h3><SkeletonLines count={3} /></h3>
+        <p><SkeletonLines count={2} /></p>
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
   const [favoriteIndex, setFavoriteIndex] = useState(0);
   const [favorites, setFavorites] = useState<AppleBookFavorite[]>([]);
@@ -228,10 +306,14 @@ export default function Home() {
     };
   }, []);
 
-  const visibleFavorites = [
-    favorites[favoriteIndex % favorites.length],
-    favorites[(favoriteIndex + 1) % favorites.length],
-  ].filter((book): book is AppleBookFavorite => book !== undefined);
+  const visibleFavorites = favorites.length === 0 ? [] :
+    Array.from({ length: Math.min(2, favorites.length) }, (_, offset) =>
+      favorites[(favoriteIndex + offset) % favorites.length]
+    );
+  const featuredBook = favoriteFallbacks.find(book => book.id === "plein-ciel")!;
+  const featured = favorites.find(book =>
+    normalizeBookTitle(book.title) === normalizeBookTitle(featuredBook.title)
+  ) ?? featuredBook;
 
   const nextFavorite = () => {
     if (favorites.length === 0) return;
@@ -244,6 +326,7 @@ export default function Home() {
   return (
     <main className="home">
         <Header />
+
 
       {/* ==================== HERO ==================== */}
 
@@ -271,12 +354,9 @@ export default function Home() {
             et le pouvoir des émotions.
           </p>
 
-          <a
-            href="/books/plein-ciel"
-            className="hero-button"
-          >
+          <Link {...bookRoute(featured)} className="hero-button">
             Découvrir le livre <span>→</span>
-          </a>
+          </Link>
 
         </div>
 
@@ -292,29 +372,27 @@ export default function Home() {
           subtitle="Ces histoires qui restent, même après la dernière page."
         />
 
-        {favoritesLoading && (
-          <p className="bestsellers-message">
-            Chargement des coups de cœur...
-          </p>
-        )}
-
-        {favoritesApiError && (
-          <p className="bestsellers-message" role="status">
-            Les données Apple Books sont indisponibles pour certains titres ;
-            les informations enregistrées sont affichées.
-          </p>
-        )}
+        <span className="home-loading-status" role="status" aria-live="polite">
+          {favoritesLoading
+            ? "Chargement des coups de cœur…"
+            : favoritesApiError
+              ? "Certains livres utilisent les informations enregistrées."
+              : ""}
+        </span>
 
         <div className="favorites-carousel">
-          <div className="favorites-grid" key={favoriteIndex}>
+          <div className="favorites-grid" key={favoriteIndex} aria-busy={favoritesLoading}>
 
-            {visibleFavorites.map((book) => (
+            {favoritesLoading
+              ? Array.from({ length: 2 }, (_, index) => <FavoriteSkeleton key={index} />)
+              : visibleFavorites.map((book) => (
               <article
                 className="favorite-card"
                 key={book.id}
               >
 
                 <div className="favorite-cover">
+                  <Link {...bookRoute(book)} className="favorite-cover-link" aria-label={`Découvrir ${book.title}`}>
                   {book.cover && (
                     <img
                       src={book.cover}
@@ -322,6 +400,7 @@ export default function Home() {
                       loading="lazy"
                     />
                   )}
+                  </Link>
                 </div>
 
                 <div className="favorite-content">
@@ -330,14 +409,15 @@ export default function Home() {
                     {book.genre ?? "Genre indisponible"}
                   </span>
 
-                  <h3>{book.title}</h3>
+                  <h3><Link {...bookRoute(book)} title={book.title}>{book.title}</Link></h3>
 
                   <span className="favorite-genre">
                     {book.author}
                   </span>
 
-                  <p>{getPlainDescription(book.description)}</p>
+                  <p title={getPlainDescription(book.description)}>{getPlainDescription(book.description)}</p>
 
+                  <div className="favorite-rating-slot">
                   {book.rating !== undefined && (
                     <div
                       className="favorite-rating"
@@ -364,6 +444,7 @@ export default function Home() {
 
                     </div>
                   )}
+                  </div>
 
                 </div>
 
@@ -372,15 +453,15 @@ export default function Home() {
 
           </div>
 
-          {favorites.length > 1 && (
-            <button
-              className="favorites-next"
-              onClick={nextFavorite}
-              aria-label="Coups de cœur suivants"
-            >
-              →
-            </button>
-          )}
+          <button
+            type="button"
+            className="favorites-next"
+            onClick={nextFavorite}
+            disabled={favoritesLoading || favorites.length <= 1}
+            aria-label="Coups de cœur suivants"
+          >
+            →
+          </button>
 
         </div>
 
@@ -392,56 +473,51 @@ export default function Home() {
 
     <SectionTitle title="Best-sellers actuels" />
 
-      {loading && (
-          <p className="bestsellers-message">
-              Chargement des livres...
-          </p>
-      )}
+      <span className="home-loading-status" role="status" aria-live="polite">
+        {loading ? "Chargement des meilleures ventes…" : ""}
+      </span>
 
-      {error && (
-          <p className="bestsellers-message">
-              Le classement est indisponible.
-          </p>
-      )}
-
-      <div className="bestsellers-grid">
-
-          {bestSellers.map((book) => (
-              <a
-                  key={book.id}
-                  href={book.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bestseller-card"
-              >
-                  <div className="bestseller-book-wrapper">
-
+      <div className="home-bestsellers-stage">
+        <div className="bestsellers-grid" aria-busy={loading}>
+          {loading
+            ? Array.from({ length: 5 }, (_, index) => <BestsellerSkeleton key={index} />)
+            : error || bestSellers.length === 0
+              ? Array.from({ length: 5 }, (_, index) => <BestsellerSkeleton key={index} inactive />)
+              : bestSellers.map((book) => (
+                  <Link
+                    key={book.id}
+                    {...bookRoute(book)}
+                    className="bestseller-card"
+                    title={book.title}
+                  >
+                    <div className="bestseller-book-wrapper">
                       <div className="bestseller-book">
-                          <img
-                              src={book.cover}
-                              alt={book.title}
-                              loading="lazy"
-                              onError={(event) => {
-                                  const image = event.currentTarget;
-
-                                  if (!image.dataset.fallback) {
-                                      image.dataset.fallback = "true";
-                                      image.src = book.originalCover;
-                                  }
-                              }}
-                          />
+                        <img
+                          src={book.cover || book.originalCover}
+                          alt={book.title}
+                          loading="lazy"
+                          onError={(event) => {
+                            const image = event.currentTarget;
+                            if (!image.dataset.fallback && book.originalCover) {
+                              image.dataset.fallback = "true";
+                              image.src = book.originalCover;
+                            }
+                          }}
+                        />
                       </div>
-
-                  </div>
-
-                  <div className="bestseller-info">
+                    </div>
+                    <div className="bestseller-info">
                       <h3>{book.title}</h3>
-                      <p>{book.author}</p>
-                  </div>
-
-              </a>
-          ))}
-
+                      <p title={book.author}>{book.author}</p>
+                    </div>
+                  </Link>
+                ))}
+        </div>
+        {!loading && (error || bestSellers.length === 0) && (
+          <p className="home-bestsellers-empty" role="status">
+            Le classement est temporairement indisponible.
+          </p>
+        )}
       </div>
 
     <p className="bestsellers-source">

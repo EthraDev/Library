@@ -1,0 +1,211 @@
+/*
+ * À importer APRÈS Home.css.
+ * Conserve les dimensions des couvertures et des grilles existantes.
+ * Les skeletons et les vraies cartes partagent les mêmes classes.
+ */
+
+.home .home-loading-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Réserve l'espace de texte même lorsque le titre est court,
+   la note absente ou la description plus longue que prévu. */
+
+.home .favorite-content {
+    min-width: 0;
+}
+
+.home .favorite-content > .favorite-genre {
+    display: block;
+    width: 100%;
+    line-height: 1.5;
+    height: 1.5em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home .favorite-content > h3 {
+    width: 100%;
+    height: 2.4em;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.home .favorite-content > p {
+    width: 100%;
+    height: 6em;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.home .favorite-rating-slot {
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+}
+
+.home .favorite-cover-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.home .favorite-cover-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.home .favorite-content h3 a,
+.home .favorite-content h3 a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+.home .favorite-content h3 a:hover {
+    color: #765c82;
+}
+
+/* La flèche reste en place pendant le chargement. */
+.home .favorites-next:disabled {
+    visibility: hidden;
+    cursor: default;
+}
+
+/* Les titres et auteurs des best-sellers ont une hauteur commune. */
+
+.home .bestseller-info {
+    min-width: 0;
+    width: 100%;
+}
+
+.home .bestseller-info > h3 {
+    height: 3.9em;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.home .bestseller-info > p {
+    height: 3em;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.home .bestsellers-section .bestseller-card,
+.home .bestsellers-section .bestseller-card:visited,
+.home .bestsellers-section .bestseller-card:hover {
+    color: #352a38;
+    text-decoration: none;
+}
+
+/* Skeletons pastel, sans modifier la taille des livres. */
+
+.home .home-skeleton-card {
+    pointer-events: none;
+    cursor: default;
+}
+
+.home .home-skeleton-surface,
+.home .home-skeleton-line {
+    background: linear-gradient(
+        105deg,
+        #e7d5e5 20%,
+        #f6edf4 48%,
+        #e7d5e5 76%
+    );
+    background-size: 220% 100%;
+    animation: runeliaHomeShimmer 1.55s linear infinite;
+}
+
+.home .home-skeleton-lines {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 0.45em;
+    padding-top: 0.16em;
+}
+
+.home .home-skeleton-line {
+    display: block;
+    flex: 0 0 0.65em;
+    width: 100%;
+    border-radius: 20px;
+}
+
+.home .home-skeleton-line:last-child {
+    width: 70%;
+}
+
+.home .bestseller-info .home-skeleton-lines {
+    align-items: center;
+}
+
+.home .home-skeleton-rating {
+    display: block;
+    width: 100px;
+    max-width: 100%;
+    height: 22px;
+    border-radius: 30px;
+}
+
+.home .home-bestsellers-stage {
+    position: relative;
+}
+
+/* En cas d'échec, la section conserve son espace au lieu de s'effondrer. */
+.home .home-skeleton-inactive {
+    visibility: hidden;
+}
+
+.home .home-bestsellers-empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 20px;
+    color: #765c82;
+    text-align: center;
+}
+
+@keyframes runeliaHomeShimmer {
+    from { background-position: 110% 0; }
+    to { background-position: -110% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home .home-skeleton-surface,
+    .home .home-skeleton-line {
+        animation: none;
+        background: #e7d5e5;
+    }
+}

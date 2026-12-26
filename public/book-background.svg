@@ -1,0 +1,81 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1600 650"
+     preserveAspectRatio="xMidYMid slice">
+
+    <defs>
+        <linearGradient id="background"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f8ecf4"/>
+            <stop offset="100%" stop-color="#e9d8ed"/>
+        </linearGradient>
+
+        <radialGradient id="halo">
+            <stop offset="0%" stop-color="#fffaf4"/>
+            <stop offset="100%" stop-color="#fffaf4"
+                  stop-opacity="0"/>
+        </radialGradient>
+
+        <g id="star">
+            <path d="M0 -12
+                     Q1 -1 10 0
+                     Q1 1 0 12
+                     Q-1 1 -10 0
+                     Q-1 -1 0 -12Z"
+                  fill="#c49a8d"/>
+        </g>
+    </defs>
+
+    <!-- Fond rose et lilas -->
+
+    <rect width="1600" height="650"
+          fill="url(#background)"/>
+
+    <!-- Halo lumineux derrière la couverture -->
+
+    <ellipse cx="368" cy="325"
+             rx="448" ry="374"
+             fill="url(#halo)"/>
+
+    <!-- Cercles décoratifs -->
+
+    <g fill="none"
+       stroke="#b48fae"
+       stroke-width="1.5"
+       opacity="0.24">
+
+        <ellipse cx="368" cy="325"
+                 rx="272" ry="284"/>
+
+        <ellipse cx="368" cy="325"
+                 rx="291" ry="302"/>
+    </g>
+
+    <!-- Ondulations pastel -->
+
+    <path d="M0 520
+             Q320 398 720 577
+             T1600 471
+             V650 H0Z"
+          fill="#d9badd"
+          opacity="0.25"/>
+
+    <path d="M0 593
+             Q320 487 720 618
+             T1600 560
+             V650 H0Z"
+          fill="#c5a3c6"
+          opacity="0.2"/>
+
+    <!-- Étoiles décoratives -->
+
+    <use href="#star" transform="translate(88 114)"/>
+    <use href="#star" transform="translate(608 89)"/>
+    <use href="#star" transform="translate(656 471)"/>
+    <use href="#star" transform="translate(136 504)"/>
+    <use href="#star" transform="translate(1472 89)"/>
+    <use href="#star" transform="translate(1520 455)"/>
+    <use href="#star" transform="translate(1280 585)"/>
+
+</svg>

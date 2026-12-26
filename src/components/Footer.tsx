@@ -33,8 +33,7 @@ export default function Footer() {
 
                     <a href="/">Accueil</a>
                     <a href="/discover">Découvrir</a>
-                    <a href="/blog">Blog</a>
-                    <a href="/about">À propos</a>
+                    <a href="https://runelia-tb.fr/?view=blog#blog-page">À propos</a>
                 </nav>
 
                 {/* Logo */}
