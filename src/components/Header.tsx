@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { FaSearch, FaBars, FaTimes } from "react-icons/fa";
+import { FaBars, FaTimes } from "react-icons/fa";
+import BookSearch from "./BookSearch";
 
 import "../styles/Header.css";
 
@@ -87,14 +88,9 @@ export default function Header() {
 
                 <div className="header-actions">
 
-                    <NavLink
-                        to="/discover"
-                        className="header-search"
-                        aria-label="Rechercher un livre"
-                        onClick={() => setMenuOpen(false)}
-                    >
-                        <FaSearch />
-                    </NavLink>
+                    <div className="header-search">
+                        <BookSearch />
+                    </div>
 
                     <span className="header-divider" />
 

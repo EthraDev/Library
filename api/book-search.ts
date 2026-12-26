@@ -32,8 +32,14 @@ export default async function handler(
         limit: "10"
     });
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+
     try {
-        const response = await fetch(`${API_URL}?${params}`);
+        const response = await fetch(`${API_URL}?${params}`, {
+            signal: controller.signal,
+            headers: { "Accept": "application/json" },
+        });
 
         if (!response.ok) {
             return res.status(502).json({
@@ -56,5 +62,7 @@ export default async function handler(
         return res.status(500).json({
             error: "Unable to search Apple Books"
         });
+    } finally {
+        clearTimeout(timeout);
     }
 }

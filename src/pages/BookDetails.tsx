@@ -1,3 +1,4 @@
+import AuthorLinks from "../components/AuthorLinks";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import "../styles/BookDetails.css";
@@ -83,14 +84,18 @@ function readSource(id: string, search: string, state: unknown): SourceBook | nu
 }
 
 // Les libellés commerciaux Apple ne font pas partie du titre littéraire.
-function cleanTitle(value: string): string {
+function cleanTitle(value?: string): string {
+    if (!value) return "";
+
     return value.replace(
         /\s*\((?:enhanced edition|extended edition|digital edition|e-?book|édition enrichie|edition enrichie|édition numérique|edition numerique)\)\s*$/i,
         ""
     ).trim();
 }
 
-function normalize(value: string): string {
+function normalize(value?: string): string {
+    if (!value) return "";
+
     return value.normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
@@ -98,17 +103,19 @@ function normalize(value: string): string {
         .trim();
 }
 
-function authorNames(value: string): string[] {
+function authorNames(value?: string): string[] {
+    if (!value) return [];
+
     return value.split(/\s*(?:&|;|\bet\b|\band\b)\s*/i)
         .map(name => name.trim()).filter(Boolean);
 }
 
-function normalizedAuthor(value: string): string {
+function normalizedAuthor(value?: string): string {
     // J.K. Rowling et J. K. Rowling deviennent identiques.
     return normalize(value).replace(/\s+/g, "");
 }
 
-function sameTitle(left: string, right: string): boolean {
+function sameTitle(left?: string, right?: string): boolean {
     return normalize(cleanTitle(left)) === normalize(cleanTitle(right));
 }
 
@@ -296,7 +303,7 @@ const GENRE_RULES = [
 type GenreKey = typeof GENRE_RULES[number]["key"];
 
 function getGenres(labels: string[]): GenreKey[] {
-    const text = normalize(labels.join(" / "));
+    const text = normalize(labels.join(" "));
     return GENRE_RULES.filter(rule => rule.pattern.test(text)).map(rule => rule.key);
 }
 
@@ -853,8 +860,7 @@ export default function BookDetails() {
                     <div className="book-hero-content">
 
                         <p className="book-author">
-                            {info.authors?.join(", ") ||
-                                "Auteur inconnu"}
+                            <AuthorLinks authors={info.authors} fallback="Auteur inconnu" />
                         </p>
 
                         <h1>{info.title}</h1>
@@ -944,6 +950,7 @@ export default function BookDetails() {
                                     {info.pageCount ||
                                         "Non renseigné"}
                                 </dd>
+
                             </div>
 
                             <div>
@@ -1015,10 +1022,9 @@ export default function BookDetails() {
                                     )
                                 )
                                 : similarBooks.map((similar, index) => (
-                                    <Link
-                                        to={`/book/${similar.id}`}
+                                    <article
                                         key={similar.id}
-                                        className="related-book"
+                                        className="related-book runelia-author-card"
                                         style={{
                                             animationDelay:
                                                 `${index * 100}ms`
@@ -1030,15 +1036,14 @@ export default function BookDetails() {
                                         </div>
 
                                         <h3>
-                                            {similar.volumeInfo.title}
+                                            <Link to={`/book/${similar.id}`} className="runelia-book-stretched">{similar.volumeInfo.title}</Link>
                                         </h3>
 
                                         <p>
-                                            {similar.volumeInfo.authors
-                                                ?.join(", ")}
+                                            <AuthorLinks authors={similar.volumeInfo.authors} />
                                         </p>
 
-                                    </Link>
+                                    </article>
                                 ))
                             }
 

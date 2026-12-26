@@ -797,6 +797,35 @@
 
 
 /* =========================================
+   ÉCRANS INFÉRIEURS À 360 PX
+========================================= */
+
+@media (max-width: 360px) {
+    .book-hero-inner {
+        padding-inline: 4%;
+    }
+
+    .book-hero-content {
+        width: 100%;
+        max-width: 100%;
+        padding-inline: 0;
+    }
+
+    .book-details .book-divider {
+        width: 210px;
+    }
+
+    .book-details-content {
+        width: 94%;
+    }
+
+    .book-tag {
+        padding-inline: 10px;
+    }
+}
+
+
+/* =========================================
    ACCESSIBILITÉ
 ========================================= */
 

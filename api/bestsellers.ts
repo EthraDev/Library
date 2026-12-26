@@ -16,8 +16,16 @@ export default async function handler(
         });
     }
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(API_URL, {
+            signal: controller.signal,
+            headers: {
+                "Accept": "application/json"
+            }
+        });
 
         if (!response.ok) {
             return res.status(502).json({
@@ -41,5 +49,7 @@ export default async function handler(
         return res.status(500).json({
             error: "Unable to fetch bestsellers"
         });
+    } finally {
+        clearTimeout(timeout);
     }
 }

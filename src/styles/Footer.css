@@ -421,3 +421,27 @@
         display: none;
     }
 }
+
+@media (max-width: 360px) {
+    .footer {
+        padding-inline: 3%;
+    }
+
+    .footer-content {
+        gap: 20px 8px;
+    }
+
+    .footer .footer-name h2 {
+        font-size: 46px;
+    }
+
+    .footer-brand p,
+    .footer-navigation a,
+    .footer-bottom {
+        font-size: 11px;
+    }
+
+    .footer-social-icons {
+        gap: 12px;
+    }
+}

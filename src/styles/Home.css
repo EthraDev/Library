@@ -1158,47 +1158,41 @@
 }
 
 @media (max-width: 360px) {
+    .home-section {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .home-section-title h2 {
+        font-size: 19px;
+    }
+
+    .home-section-title .title-decoration {
+        width: 20px;
+    }
+
+    .home-hero {
+        min-height: 280px;
+    }
+
+    .hero-content {
+        width: 52%;
+    }
 
     .favorite-card {
-        grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
-        gap: 8px;
+        grid-template-columns: 38% 62%;
+        min-height: 190px;
         padding: 10px;
     }
 
-    .favorite-genre {
-        font-size: 10px;
-    }
-
     .favorite-content h3 {
-        font-size: 15px;
-        overflow-wrap: anywhere;
+        font-size: 17px;
     }
 
-    .favorite-content p {
-        font-size: 10px;
-    }
-
-    .favorite-rating {
-        gap: 3px;
-        padding: 3px 6px;
-    }
-
-    .rating-value {
-        width: 18px;
-        height: 18px;
-        font-size: 8px;
-    }
-
-    .rating-stars {
-        font-size: 10px;
-        letter-spacing: 0;
+    .genres-grid {
+        grid-template-rows: 110px 180px 110px;
     }
 }
-
-
-/* ==================================================
-   RÉDUCTION DES ANIMATIONS
-================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 

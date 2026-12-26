@@ -1,3 +1,4 @@
+import AuthorLinks from "../components/AuthorLinks";
 import { useEffect, useState } from "react";
 import "../styles/Home.css";
 import "../styles/HomeLoading.css";
@@ -127,7 +128,9 @@ function SectionTitle({
   );
 }
 
-function normalizeBookTitle(title: string): string {
+function normalizeBookTitle(title?: string): string {
+  if (!title) return "";
+
   return title
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -412,7 +415,7 @@ export default function Home() {
                   <h3><Link {...bookRoute(book)} title={book.title}>{book.title}</Link></h3>
 
                   <span className="favorite-genre">
-                    {book.author}
+                    <AuthorLinks authors={book.author} />
                   </span>
 
                   <p title={getPlainDescription(book.description)}>{getPlainDescription(book.description)}</p>
@@ -484,10 +487,9 @@ export default function Home() {
             : error || bestSellers.length === 0
               ? Array.from({ length: 5 }, (_, index) => <BestsellerSkeleton key={index} inactive />)
               : bestSellers.map((book) => (
-                  <Link
+                  <article
                     key={book.id}
-                    {...bookRoute(book)}
-                    className="bestseller-card"
+                    className="bestseller-card runelia-author-card"
                     title={book.title}
                   >
                     <div className="bestseller-book-wrapper">
@@ -507,10 +509,10 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="bestseller-info">
-                      <h3>{book.title}</h3>
-                      <p title={book.author}>{book.author}</p>
+                      <h3><Link {...bookRoute(book)} className="runelia-book-stretched">{book.title}</Link></h3>
+                      <p title={book.author}><AuthorLinks authors={book.author} /></p>
                     </div>
-                  </Link>
+                  </article>
                 ))}
         </div>
         {!loading && (error || bestSellers.length === 0) && (
@@ -538,9 +540,9 @@ export default function Home() {
         <div className="genres-grid">
 
           {genres.map((genre) => (
-            <a
+            <Link
               key={genre.className}
-              href={genre.link}
+              to={genre.link}
               className={`genre-card ${genre.className}`}
               style={{
                 backgroundImage: `url("${genre.image}")`,
@@ -552,7 +554,7 @@ export default function Home() {
                 <span>→</span>
               </h3>
 
-            </a>
+            </Link>
           ))}
 
         </div>

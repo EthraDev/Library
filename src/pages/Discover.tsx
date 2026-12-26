@@ -1,3 +1,4 @@
+import AuthorLinks from "../components/AuthorLinks";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Header from "../components/Header";
@@ -833,13 +834,13 @@ function BookCover({ book }: { book: DiscoverBook }) {
 }
 
 function BookCard({ book, index }: { book: DiscoverBook; index: number }) {
-  return <Link {...bookRoute(book)} className="discover-book-card" style={{ animationDelay: `${Math.min(index, 5) * 45}ms` }} title={`${book.title} — ${book.author}`}>
+  return <article className="discover-book-card runelia-author-card" style={{ animationDelay: `${Math.min(index, 5) * 45}ms` }}>
     <BookCover key={book.covers.join("|")} book={book} />
     <div className="discover-book-info">
-      <h3>{book.title}</h3>
-      <p>{book.author}</p>
+      <h3><Link {...bookRoute(book)} className="runelia-book-stretched">{book.title}</Link></h3>
+      <p><AuthorLinks authors={book.author} /></p>
     </div>
-  </Link>;
+  </article>;
 }
 
 function SkeletonCard() {

@@ -5,6 +5,9 @@ import type {
 
 const API_URL = "/api/bestsellers";
 const SEARCH_API_URL = "/api/book-search";
+const DIRECT_BESTSELLERS_URL =
+    "https://rss.marketingtools.apple.com/api/v2/fr/books/top-paid/10/books.json";
+const DIRECT_SEARCH_URL = "https://itunes.apple.com/search";
 
 interface AppleBookSearchResult {
     trackId: number;
@@ -34,15 +37,19 @@ export async function getBestSellers(
     limit: number = 5
 ): Promise<AppleBook[]> {
 
-    const response = await fetch(API_URL);
+    let data: { feed: { results: AppleBookResult[] } };
 
-    if (!response.ok) {
-        throw new Error(
-            "Impossible de récupérer les best-sellers"
-        );
+    try {
+        const response = await fetch(API_URL);
+        if (!response.ok) throw new Error("Proxy Apple indisponible");
+        data = await response.json();
+    } catch {
+        const response = await fetch(DIRECT_BESTSELLERS_URL);
+        if (!response.ok) {
+            throw new Error("Impossible de récupérer les best-sellers");
+        }
+        data = await response.json();
     }
-
-    const data = await response.json();
 
     return data.feed.results
         .slice(0, limit)
@@ -69,13 +76,25 @@ export async function searchAppleBooks(
     term: string,
 ): Promise<AppleBookFavorite[]> {
     const params = new URLSearchParams({ term });
-    const response = await fetch(`${SEARCH_API_URL}?${params}`);
+    let data: AppleBookSearchResponse;
 
-    if (!response.ok) {
-        throw new Error("Impossible de rechercher les livres Apple Books");
+    try {
+        const response = await fetch(`${SEARCH_API_URL}?${params}`);
+        if (!response.ok) throw new Error("Proxy Apple indisponible");
+        data = await response.json() as AppleBookSearchResponse;
+    } catch {
+        const directParams = new URLSearchParams({
+            term,
+            entity: "ebook",
+            country: "fr",
+            limit: "10",
+        });
+        const response = await fetch(`${DIRECT_SEARCH_URL}?${directParams}`);
+        if (!response.ok) {
+            throw new Error("Impossible de rechercher les livres Apple Books");
+        }
+        data = await response.json() as AppleBookSearchResponse;
     }
-
-    const data = await response.json() as AppleBookSearchResponse;
 
     return data.results.map((book) => ({
         id: String(book.trackId),
